@@ -259,7 +259,6 @@ st.bar_chart(
 
 # صفحة الشركات
 elif page == "🏢 الشركات":
-
     st.markdown('<div class="section-title">🏢 دليل الشركات</div>',
                 unsafe_allow_html=True)
 
