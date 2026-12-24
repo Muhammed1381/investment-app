@@ -1,6 +1,15 @@
 import streamlit as st
 
-st.title("نموذج ابو حسين الاستثماري ")
+st.title("نموذج أبو حسين الاستثماري")
+
+if "revenues" not in st.session_state:
+    st.session_state.revenues = {
+        "العثيم": 2500,
+        "جرير": 1200,
+        "المراعي": 5000,
+        "STC": 18000,
+        "سابك": 8000
+    }
 
 st.subheader("إضافة شركة")
 
@@ -8,19 +17,18 @@ company = st.text_input("اسم الشركة")
 revenue = st.number_input("الإيرادات بالمليون", min_value=0)
 
 if st.button("إضافة الشركة"):
-    st.success("تمت إضافة الشركة")
+    if company.strip():
+        st.session_state.revenues[company] = revenue
+        st.success("تمت إضافة الشركة بنجاح")
+    else:
+        st.warning("اكتب اسم الشركة أولاً")
 
 st.subheader("الشركات")
 
-revenues = {
-    "العثيم": 2500,
-    "جرير": 1200,
-    "المراعي": 5000,
-    "STC": 18000,
-    "سابك": 8000
-}
-
-for name, value in revenues.items():
+for name, value in st.session_state.revenues.items():
     st.write(name, value)
 
-st.metric("إجمالي الإيرادات", sum(revenues.values()))
+st.metric(
+    "إجمالي الإيرادات",
+    sum(st.session_state.revenues.values())
+)
