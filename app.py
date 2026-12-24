@@ -130,8 +130,21 @@ div[data-testid="stMetric"] {
 }
 
 [data-testid="stSidebar"] {
-    background: #FFFFFF;
-    border-left: 1px solid #E5EAF2;
+    background: #111827;
+    border-left: 1px solid #263449;
+}
+
+[data-testid="stSidebar"] * {
+    color: #FFFFFF !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    color: #FFFFFF !important;
+}
+
+[data-testid="stSidebar"] [aria-checked="true"] {
+    background-color: #2563EB !important;
+    border-radius: 10px;
 }
 
 </style>
