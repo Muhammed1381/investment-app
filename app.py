@@ -25,7 +25,26 @@ if st.button("إضافة الشركة"):
             st.success("تمت إضافة الشركة بنجاح")
     else:
         st.warning("اكتب اسم الشركة أولاً")
+st.subheader("تعديل إيرادات شركة")
 
+company_to_edit = st.selectbox(
+    "اختر الشركة للتعديل",
+    list(st.session_state.revenues.keys()),
+    key="edit_company"
+)
+
+new_revenue = st.number_input(
+    "الإيرادات الجديدة بالمليون",
+    min_value=0,
+    value=st.session_state.revenues[company_to_edit],
+    key="new_revenue"
+)
+
+if st.button("حفظ التعديل"):
+    st.session_state.revenues[company_to_edit] = new_revenue
+    st.success("تم تحديث الإيرادات")
+    st.rerun()
+    
 st.subheader("الشركات")
 company_to_delete = st.selectbox(
     "اختر شركة لحذفها",
