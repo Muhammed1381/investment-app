@@ -252,7 +252,10 @@ if page == "🏠 الرئيسية":
         "الأرباح": [c["profit"] for c in companies.values()]
     }).set_index("الشركة")
 
-    st.bar_chart(chart_data)
+st.bar_chart(
+    chart_data,
+    horizontal=False
+)
 
 # صفحة الشركات
 elif page == "🏢 الشركات":
@@ -286,6 +289,17 @@ elif page == "🏢 الشركات":
 
 # صفحة التحليل المالي
 elif page == "📈 التحليل المالي":
+st.markdown("""
+<style>
+[data-testid="stMetricLabel"],
+[data-testid="stMetricValue"],
+[data-testid="stMetricDelta"],
+[data-testid="stMetric"] * {
+    color: #000000 !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
 
     st.markdown('<div class="section-title">🔍 التحليل المالي للشركات</div>',
                 unsafe_allow_html=True)
@@ -319,6 +333,22 @@ elif page == "📈 التحليل المالي":
 
 # صفحة إضافة شركة
 elif page == "➕ إضافة شركة":
+st.markdown("""
+<style>
+[data-testid="stTextInput"] label,
+[data-testid="stNumberInput"] label,
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input,
+[data-testid="stForm"] label {
+    color: #000000 !important;
+}
+
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input {
+    background-color: #FFFFFF !important;
+}
+</style>
+""", unsafe_allow_html=True)
 
     st.markdown('<div class="section-title">➕ إضافة شركة جديدة</div>',
                 unsafe_allow_html=True)
@@ -352,4 +382,7 @@ elif page == "➕ إضافة شركة":
                 st.rerun()
 
 st.divider()
-st.caption("© نموذج أبو حسين الاستثماري | إصدار تجريبي")
+st.markdown(
+    '<p style="color: black; text-align: center;">© نموذج أبو حسين الاستثماري | إصدار تجريبي</p>',
+    unsafe_allow_html=True
+)
