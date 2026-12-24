@@ -17,7 +17,10 @@ company = st.text_input("اسم الشركة")
 revenue = st.number_input("الإيرادات بالمليون", min_value=0)
 
 if st.button("إضافة الشركة"):
-    if company.strip():
+if company.strip():
+    if company in st.session_state.revenues:
+        st.warning("هذه الشركة موجودة مسبقاً")
+    else:
         st.session_state.revenues[company] = revenue
         st.success("تمت إضافة الشركة بنجاح")
     else:
