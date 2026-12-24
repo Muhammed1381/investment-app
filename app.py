@@ -27,7 +27,15 @@ if st.button("إضافة الشركة"):
         st.warning("اكتب اسم الشركة أولاً")
 
 st.subheader("الشركات")
+company_to_delete = st.selectbox(
+    "اختر شركة لحذفها",
+    list(st.session_state.revenues.keys())
+)
 
+if st.button("حذف الشركة"):
+    del st.session_state.revenues[company_to_delete]
+    st.success("تم حذف الشركة")
+    st.rerun()
 for name, value in st.session_state.revenues.items():
     st.write(name, value)
 
