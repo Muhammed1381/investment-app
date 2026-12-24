@@ -289,10 +289,12 @@ if page == "🏠 الرئيسية":
         "الأرباح": [c["profit"] for c in companies.values()]
     }).set_index("الشركة")
 
-    st.bar_chart(
-        chart_data,
-        horizontal=False
-    )
+st.bar_chart(
+    chart_data,
+    horizontal=False,
+    x_label="الشركات",
+    y_label="القيمة بالمليون"
+)
 
 
 # صفحة الشركات
