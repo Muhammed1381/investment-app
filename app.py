@@ -259,8 +259,19 @@ st.bar_chart(
 
 # صفحة الشركات
 elif page == "🏢 الشركات":
-    st.markdown('<div class="section-title">🏢 دليل الشركات</div>',
-                unsafe_allow_html=True)
+
+    st.markdown("""
+    <style>
+    [data-testid="stDataFrame"] * {
+        color: #000000 !important;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+    st.markdown(
+        '<div class="section-title">🏢 دليل الشركات</div>',
+        unsafe_allow_html=True
+    )
 
     rows = []
 
