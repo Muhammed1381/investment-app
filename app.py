@@ -147,8 +147,31 @@ div[data-testid="stMetric"] {
     border-radius: 10px;
 }
 
+/* ألوان التحليل المالي */
+[data-testid="stMetricLabel"],
+[data-testid="stMetricValue"],
+[data-testid="stMetricDelta"],
+[data-testid="stMetric"] * {
+    color: #000000 !important;
+}
+
+/* ألوان حقول إضافة الشركات */
+[data-testid="stTextInput"] label,
+[data-testid="stNumberInput"] label,
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input,
+[data-testid="stForm"] label {
+    color: #000000 !important;
+}
+
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input {
+    background-color: #FFFFFF !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
+
 
 # البيانات التجريبية
 if "companies" not in st.session_state:
@@ -161,6 +184,7 @@ if "companies" not in st.session_state:
     }
 
 companies = st.session_state.companies
+
 
 # القائمة الجانبية
 st.sidebar.markdown("# 📊")
@@ -175,13 +199,16 @@ page = st.sidebar.radio(
 st.sidebar.divider()
 st.sidebar.info("نسخة تجريبية – بيانات افتراضية")
 
+
 # حساب المؤشرات
 total_revenue = sum(c["revenue"] for c in companies.values())
 total_profit = sum(c["profit"] for c in companies.values())
+
 average_margin = (
     total_profit / total_revenue * 100
     if total_revenue else 0
 )
+
 
 # رأس الصفحة
 st.markdown("""
@@ -191,11 +218,14 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
+
 # الصفحة الرئيسية
 if page == "🏠 الرئيسية":
 
-    st.markdown('<div class="section-title">✨ ملخص الأداء المالي</div>',
-                unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-title">✨ ملخص الأداء المالي</div>',
+        unsafe_allow_html=True
+    )
 
     a, b, c, d = st.columns(4)
 
@@ -216,12 +246,15 @@ if page == "🏠 الرئيسية":
             </div>
             """, unsafe_allow_html=True)
 
-    st.markdown('<div class="section-title">🏆 الشركات ضمن النظام</div>',
-                unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-title">🏆 الشركات ضمن النظام</div>',
+        unsafe_allow_html=True
+    )
 
     cols = st.columns(3)
 
     for i, (name, data) in enumerate(companies.items()):
+
         growth = (
             (data["revenue"] - data["old_revenue"])
             / data["old_revenue"] * 100
@@ -236,15 +269,19 @@ if page == "🏠 الرئيسية":
             <div class="company-card">
                 <div style="font-size:28px;">🏛️</div>
                 <div class="company-name">{name}</div>
-                <div class="company-number">الإيرادات: {data['revenue']:,.0f} مليون</div>
+                <div class="company-number">
+                    الإيرادات: {data['revenue']:,.0f} مليون
+                </div>
                 <div class="{growth_class}">
                     {icon} نمو الإيرادات: {growth:.2f}%
                 </div>
             </div>
             """, unsafe_allow_html=True)
 
-    st.markdown('<div class="section-title">📊 مقارنة الإيرادات</div>',
-                unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-title">📊 مقارنة الإيرادات</div>',
+        unsafe_allow_html=True
+    )
 
     chart_data = pd.DataFrame({
         "الشركة": list(companies.keys()),
@@ -252,21 +289,14 @@ if page == "🏠 الرئيسية":
         "الأرباح": [c["profit"] for c in companies.values()]
     }).set_index("الشركة")
 
-st.bar_chart(
-    chart_data,
-    horizontal=False
-)
+    st.bar_chart(
+        chart_data,
+        horizontal=False
+    )
+
 
 # صفحة الشركات
 elif page == "🏢 الشركات":
-
-    st.markdown("""
-    <style>
-    [data-testid="stDataFrame"] * {
-        color: #000000 !important;
-    }
-    </style>
-    """, unsafe_allow_html=True)
 
     st.markdown(
         '<div class="section-title">🏢 دليل الشركات</div>',
@@ -276,7 +306,12 @@ elif page == "🏢 الشركات":
     rows = []
 
     for name, data in companies.items():
-        margin = data["profit"] / data["revenue"] * 100 if data["revenue"] else 0
+
+        margin = (
+            data["profit"] / data["revenue"] * 100
+            if data["revenue"] else 0
+        )
+
         growth = (
             (data["revenue"] - data["old_revenue"])
             / data["old_revenue"] * 100
@@ -297,28 +332,29 @@ elif page == "🏢 الشركات":
         hide_index=True
     )
 
+
 # صفحة التحليل المالي
 elif page == "📈 التحليل المالي":
-st.markdown("""
-<style>
-[data-testid="stMetricLabel"],
-[data-testid="stMetricValue"],
-[data-testid="stMetricDelta"],
-[data-testid="stMetric"] * {
-    color: #000000 !important;
-}
 
-</style>
-""", unsafe_allow_html=True)
-
-    st.markdown('<div class="section-title">🔍 التحليل المالي للشركات</div>',
-                unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-title">🔍 التحليل المالي للشركات</div>',
+        unsafe_allow_html=True
+    )
 
     if companies:
-        selected = st.selectbox("اختر الشركة", list(companies.keys()))
+
+        selected = st.selectbox(
+            "اختر الشركة",
+            list(companies.keys())
+        )
+
         data = companies[selected]
 
-        margin = data["profit"] / data["revenue"] * 100 if data["revenue"] else 0
+        margin = (
+            data["profit"] / data["revenue"] * 100
+            if data["revenue"] else 0
+        )
+
         growth = (
             (data["revenue"] - data["old_revenue"])
             / data["old_revenue"] * 100
@@ -341,57 +377,64 @@ st.markdown("""
         st.markdown("### مقارنة الفترتين")
         st.bar_chart(chart.T)
 
+
 # صفحة إضافة شركة
 elif page == "➕ إضافة شركة":
-st.markdown("""
-<style>
-[data-testid="stTextInput"] label,
-[data-testid="stNumberInput"] label,
-[data-testid="stTextInput"] input,
-[data-testid="stNumberInput"] input,
-[data-testid="stForm"] label {
-    color: #000000 !important;
-}
 
-[data-testid="stTextInput"] input,
-[data-testid="stNumberInput"] input {
-    background-color: #FFFFFF !important;
-}
-</style>
-""", unsafe_allow_html=True)
-
-    st.markdown('<div class="section-title">➕ إضافة شركة جديدة</div>',
-                unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-title">➕ إضافة شركة جديدة</div>',
+        unsafe_allow_html=True
+    )
 
     with st.form("add_company"):
+
         name = st.text_input("اسم الشركة")
-        revenue = st.number_input("الإيرادات بالمليون", min_value=0)
-        profit = st.number_input("صافي الربح بالمليون", min_value=0)
+
+        revenue = st.number_input(
+            "الإيرادات بالمليون",
+            min_value=0
+        )
+
+        profit = st.number_input(
+            "صافي الربح بالمليون",
+            min_value=0
+        )
+
         old_revenue = st.number_input(
-            "إيرادات الفترة السابقة بالمليون", min_value=0
+            "إيرادات الفترة السابقة بالمليون",
+            min_value=0
         )
 
         submitted = st.form_submit_button("إضافة الشركة")
 
         if submitted:
+
             if not name.strip():
                 st.warning("اكتب اسم الشركة")
+
             elif name in companies:
                 st.warning("الشركة موجودة مسبقاً")
+
             elif revenue <= 0 or old_revenue <= 0:
                 st.warning("يجب إدخال إيرادات أكبر من صفر")
+
             elif profit > revenue:
                 st.warning("صافي الربح لا يمكن أن يتجاوز الإيرادات")
+
             else:
                 companies[name] = {
                     "revenue": revenue,
                     "profit": profit,
                     "old_revenue": old_revenue
                 }
+
                 st.success("تمت إضافة الشركة بنجاح")
                 st.rerun()
 
+
+# تذييل الصفحة
 st.divider()
+
 st.markdown(
     '<p style="color: black; text-align: center;">© نموذج أبو حسين الاستثماري | إصدار تجريبي</p>',
     unsafe_allow_html=True
