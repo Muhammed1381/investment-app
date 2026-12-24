@@ -1,8 +1,16 @@
 import streamlit as st
 
-st.title("لوحة الاستخبارات الاستثمارية")
+st.title("نموذج ابو حسين الاستثماري ")
 
-st.subheader("تحليل إيرادات الشركات")
+st.subheader("إضافة شركة")
+
+company = st.text_input("اسم الشركة")
+revenue = st.number_input("الإيرادات بالمليون", min_value=0)
+
+if st.button("إضافة الشركة"):
+    st.success("تمت إضافة الشركة")
+
+st.subheader("الشركات")
 
 revenues = {
     "العثيم": 2500,
@@ -12,7 +20,7 @@ revenues = {
     "سابك": 8000
 }
 
-for company, revenue in revenues.items():
-    st.write(company, revenue)
+for name, value in revenues.items():
+    st.write(name, value)
 
-total = sum(revenues.values())
+st.metric("إجمالي الإيرادات", sum(revenues.values()))
