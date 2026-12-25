@@ -291,7 +291,7 @@ if page == "🏠 الرئيسية":
 
     st.bar_chart(
         chart_data,
-        horizontal=true
+        horizontal=True
     )
 
 
