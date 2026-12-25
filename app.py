@@ -223,7 +223,7 @@ st.markdown("""
 if page == "🏠 الرئيسية":
 
     st.markdown(
-        '<div class="section-title">✨ ملخص الأداء المالي</div>',
+        '<div class="section-title">✨ ملخص الأداء العام</div>',
         unsafe_allow_html=True
     )
 
